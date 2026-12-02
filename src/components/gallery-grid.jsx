@@ -6,16 +6,6 @@ import HeadingText from "@/components/heading-text";
 import GalleryLightbox from "@/components/gallery-lightbox";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 
-const formatDate = (value) => {
-  if (!value) return null;
-
-  return new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  }).format(new Date(value));
-};
-
 export default function GalleryGrid({
   title,
   groups,
@@ -48,28 +38,19 @@ export default function GalleryGrid({
 }
 
 function GalleryAlbum({ title, galleryImages, errorMessage }) {
-  const lastUpdated = formatDate(galleryImages?.at(0)?.createdAt);
   const [activeIndex, setActiveIndex] = useState(null);
 
   return (
     <>
-      <section className={title ? "px-4 pt-28 pb-12 sm:pt-36" : "px-4 pt-6 pb-8"}>
-        <div className="mx-auto max-w-5xl text-center">
-          {title ? <HeadingText text={title} /> : null}
-          <div className="mt-6 flex flex-wrap justify-center gap-4 text-sm text-muted-foreground">
-            <span className="rounded-full border border-white/10 px-3 py-1">
-              {galleryImages?.length || 0} documentations
-            </span>
-            {lastUpdated ? (
-              <span className="rounded-full border border-white/10 px-3 py-1">
-                Update last {lastUpdated}
-              </span>
-            ) : null}
+      {title ? (
+        <section className="px-4 pt-28 pb-12 sm:pt-36">
+          <div className="mx-auto max-w-5xl text-center">
+            <HeadingText text={title} />
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
-      <section className="px-4 pb-24">
+      <section className={title ? "px-4 pb-24" : "px-4 pt-10 pb-24"}>
         <div className="mx-auto max-w-6xl">
           {errorMessage ? (
             <div className="rounded-3xl border border-red-500/30 bg-red-500/10 p-6 text-sm text-red-50">
@@ -106,11 +87,6 @@ function GalleryAlbum({ title, galleryImages, errorMessage }) {
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                     />
                   </button>
-                  <figcaption className="flex flex-col gap-2 p-4">
-                    <div className="flex items-center justify-between text-xs uppercase tracking-widest text-muted-foreground">
-                      <span>{formatDate(image.createdAt)}</span>
-                    </div>
-                  </figcaption>
                 </figure>
               ))}
             </div>

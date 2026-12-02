@@ -9,8 +9,8 @@ export const GALLERY_BY_YEAR = {
   2026: {
     title: "NTT Startup Challenge 2026 Gallery",
     folders: [
-      "Info Session India",
       "Final Day 2026",
+      "Info Session India",
       "Info Session Vietnam",
       "Info Session Malaysia",
     ],
