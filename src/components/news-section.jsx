@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import {
   Carousel,
   CarouselContent,
@@ -9,6 +9,14 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import useSWR from "swr";
 import fetcher from "@/utils/fetcher";
 import { SkeletonCard } from "./skeleton-card";
@@ -57,41 +65,78 @@ function getNewsImageSrc(item) {
 function NewsCard({ item }) {
   const imageSrc = getNewsImageSrc(item);
   const description = stripHtml(item?.description);
+  const alt = item?.title || "News image";
 
   return (
-    <Link
-      href={item?.url || "#"}
-      target="_blank"
-      rel="noreferrer"
-      className="block h-full space-y-4 px-4"
-    >
-      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white/5">
-        {imageSrc ? (
-          <Image
-            src={imageSrc}
-            fill
-            alt={item?.title || "News image"}
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-            className="object-cover transition duration-500 hover:scale-105"
-          />
-        ) : (
-          <div className="flex h-full items-center justify-center bg-white/5 text-sm text-white/50">
-            Image unavailable
-          </div>
-        )}
-      </div>
+    <Dialog>
+      <DialogTrigger className="block h-full w-full cursor-pointer space-y-4 px-4 text-left focus-visible:outline-none">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white/5">
+          {imageSrc ? (
+            <Image
+              src={imageSrc}
+              fill
+              alt={alt}
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+              className="object-cover transition duration-500 hover:scale-105"
+            />
+          ) : (
+            <div className="flex h-full items-center justify-center bg-white/5 text-sm text-white/50">
+              Image unavailable
+            </div>
+          )}
+        </div>
 
-      <div className="space-y-2">
-        <h3 className="line-clamp-2 text-lg font-semibold leading-snug text-white md:text-xl">
-          {item?.title}
-        </h3>
-        {description ? (
-          <p className="line-clamp-3 text-sm leading-6 text-white/70">
-            {description}
-          </p>
+        <div className="space-y-2">
+          <h3 className="line-clamp-2 text-lg font-semibold leading-snug text-white md:text-xl">
+            {item?.title}
+          </h3>
+          {description ? (
+            <p className="line-clamp-3 text-sm leading-6 text-white/70">
+              {description}
+            </p>
+          ) : null}
+        </div>
+      </DialogTrigger>
+
+      <DialogContent className="max-h-[90vh] gap-0 overflow-y-auto border-white/10 bg-[#071224] p-0 text-white shadow-[0_30px_120px_rgba(2,6,23,0.7)] sm:max-w-2xl">
+        {imageSrc ? (
+          <div className="relative aspect-[16/9] w-full bg-white/5">
+            <Image
+              src={imageSrc}
+              fill
+              alt={alt}
+              sizes="(max-width: 640px) 100vw, 672px"
+              className="object-cover"
+            />
+          </div>
         ) : null}
-      </div>
-    </Link>
+
+        <div className="space-y-5 px-6 pt-5 pb-6 sm:px-8 sm:pb-8">
+          <DialogHeader className="text-left">
+            <DialogTitle className="text-2xl leading-snug font-bold text-white">
+              {item?.title}
+            </DialogTitle>
+            {description ? (
+              <DialogDescription className="text-base leading-7 text-white/75">
+                {description}
+              </DialogDescription>
+            ) : null}
+          </DialogHeader>
+
+          {item?.url ? (
+            <a
+              href={item.url}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#00AEEF] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0098d3]"
+            >
+              Learn more
+              <ArrowUpRight className="size-4" />
+            </a>
+          ) : null}
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }
 

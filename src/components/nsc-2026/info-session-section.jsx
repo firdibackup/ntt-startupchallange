@@ -5,25 +5,25 @@ import { SectionHeading2026 } from "./section-heading";
 const INFO_SESSIONS = [
   {
     title: "Vietnam Info Session",
-    href: "/",
+    href: "/gallery/2026#info-session-vietnam",
     image: "/info-session/infosession-vietnam-2026.webp",
     alt: "NTT Startup Challenge 2026 Vietnam Info Session poster",
   },
   {
     title: "Malaysia Info Session",
-    href: "/",
+    href: "/gallery/2026#info-session-malaysia",
     image: "/info-session/infosession-malaysia-2026.webp",
     alt: "NTT Startup Challenge 2026 Malaysia Info Session poster",
   },
   {
     title: "Bangalore Info Session",
-    href: "/",
+    href: "/gallery/2026#info-session-india",
     image: "/info-session/infosession-bangalore-2026.webp",
     alt: "NTT Startup Challenge 2026 Bangalore Info Session poster",
   },
   {
     title: "Final Day",
-    href: "/gallery/2026",
+    href: "/gallery/2026#final-day-2026",
     image: "/info-session/final-day-2026.webp",
     alt: "NTT Startup Challenge 2026 Final Day poster",
   },

@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { CldImage } from "next-cloudinary";
 import HeadingText from "@/components/heading-text";
 import GalleryLightbox from "@/components/gallery-lightbox";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { nameToSlug } from "@/utils/name-to-slug";
 
 export default function GalleryGrid({
   title,
@@ -13,9 +14,22 @@ export default function GalleryGrid({
   errorMessage,
 }) {
   const [activeFolder, setActiveFolder] = useState(groups?.[0]?.folder);
+
+  // Tab deep link, e.g. /gallery/2026#info-session-vietnam
+  useEffect(() => {
+    const hash = window.location.hash.slice(1);
+    const match = groups?.find(({ folder }) => nameToSlug(folder) === hash);
+    if (match) setActiveFolder(match.folder);
+  }, [groups]);
+
+  const selectFolder = (folder) => {
+    setActiveFolder(folder);
+    window.history.replaceState(null, "", `#${nameToSlug(folder)}`);
+  };
+
   if (groups) {
     return (
-      <Tabs value={activeFolder} onValueChange={setActiveFolder} className="gap-0">
+      <Tabs value={activeFolder} onValueChange={selectFolder} className="gap-0">
         <section className="px-4 pt-28 sm:pt-36">
           <div className="mx-auto max-w-6xl text-center">
             <HeadingText text={title} />
