@@ -46,6 +46,7 @@ export const LIST_NAVBAR = [
     opt: [
       { title: "2024", url: "/infographics?year=2024" },
       { title: "2025", url: "/infographics?year=2025" },
+      { title: "2026", url: "/infographics?year=2026" },
     ],
   },
 ];

@@ -505,6 +505,12 @@ export const PARTNER_CONTENT_2026 = [
     image: "/community-partner/2026/herizon.webp",
   },
   {
+    id: 17,
+    name: "AIESEC Indonesia",
+    url: "https://aiesec.or.id",
+    image: "/community-partner/2026/aiesec.webp",
+  },
+  {
     id: 35,
     name: "East Ventures",
     url: "https://east.vc",
