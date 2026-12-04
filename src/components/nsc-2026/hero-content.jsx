@@ -2,6 +2,12 @@ import React from "react";
 import { Button } from "@/components/ui/button";
 
 const HERO_ACTIONS = [
+  {
+    label: "INFOGRAPHIC 2026",
+    href: "/infographics?year=2026",
+    className:
+      "border border-blue-ntt-200/35 bg-[#08172d]/85 text-blue-ntt-200 shadow-[0_18px_36px_rgba(8,23,45,0.32)] hover:border-blue-ntt-200/55 hover:bg-[#0d2342]",
+  },
   // {
   //   label: "STARTUP REGISTRATION FOR NTTSC 2026",
   //   href: "/register?type=startup",
