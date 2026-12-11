@@ -15,6 +15,7 @@ export function ListSection({
   subtitle,
   emptyLabel,
   imageClassName,
+  partnerLayout = false,
 }) {
   return (
     <section id={id} className="pt-16 md:pt-28">
@@ -26,7 +27,12 @@ export function ListSection({
         )}
 
         {items.length > 0 ? (
-          <div className="flex flex-wrap gap-8 justify-center max-w-6xl mx-auto">
+          <div className={cn(
+            "gap-8 mx-auto",
+            partnerLayout
+              ? "grid grid-cols-2 md:grid-cols-4 max-w-4xl [&>a:nth-last-child(2)]:col-start-1 md:[&>a:nth-last-child(2)]:col-start-2"
+              : "flex flex-wrap justify-center max-w-6xl"
+          )}>
             <EachUtils
               of={items}
               render={(item) => (

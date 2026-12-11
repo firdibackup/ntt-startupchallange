@@ -109,6 +109,7 @@ export function Nsc2026PageContent() {
       <ListSection
         title={"Partners & Community Partners"}
         items={PARTNER_CONTENT_2026}
+        partnerLayout
         pathImg={"community-partner/2026"}
         is2026
       />

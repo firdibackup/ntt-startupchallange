@@ -35,6 +35,7 @@ export default function About() {
         subtitle={"ECOSYSTEM"}
         id={"partner"}
         items={PARTNER_CONTENT_2026}
+        partnerLayout
         pathImg={"community-partner/2026"}
         is2026
       />
