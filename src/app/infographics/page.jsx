@@ -11,8 +11,8 @@ export default async function InfographicsPage({ searchParams }) {
         <Image
           src={imagePath}
           alt={`Infographics ${year}`}
-          width={year === "2026" ? 3750 : 1920}
-          height={year === "2026" ? 11031 : 1080}
+          width={year === "2026" ? 3300 : 1920}
+          height={year === "2026" ? 9708 : 1080}
           className="w-full h-auto object-contain"
           priority
           unoptimized

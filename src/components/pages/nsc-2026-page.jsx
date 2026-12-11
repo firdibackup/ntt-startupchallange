@@ -66,6 +66,33 @@ export function Nsc2026PageContent() {
           />
         </Link>
       </section>
+      <section
+        aria-labelledby="milestones-title"
+        className="container mx-auto px-4 pt-16 pb-8 text-white"
+      >
+        <h2
+          id="milestones-title"
+          className="mb-8 text-center text-3xl font-bold leading-tight md:text-4xl"
+        >
+          <span className="text-blue-ntt-200 italic">10 Years</span> Anniversary
+          <span className="mt-3 block">Milestones from 2016 to 2026</span>
+        </h2>
+        <div
+          className="overflow-x-auto focus-visible:outline-2 focus-visible:outline-blue-ntt-200"
+          tabIndex={0}
+          role="region"
+          aria-label="Anniversary timeline; scroll horizontally on smaller screens"
+        >
+          <Image
+            src="/milestones-2016-2026.webp"
+            alt="NTT Startup Challenge milestones: program launch in 2016; 350 participants in Indonesia in 2017; 1,050 in Indonesia, Malaysia and Vietnam in 2018; 400 in India and 600 in Indonesia in 2019; 900 at the online SEA challenge in 2020; 700 in Indonesia in 2024; 1,200 in 2025; and 1,700 in 2026."
+            width={2400}
+            height={720}
+            className="h-auto w-full min-w-[960px]"
+            unoptimized
+          />
+        </div>
+      </section>
       <HistorySection2026 />
       <FeedbackSection2026 />
       <PersonCarouselSection2026
