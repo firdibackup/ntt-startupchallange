@@ -20,10 +20,9 @@ export default clerkMiddleware(async (auth, req) => {
   }
 });
 
+// Run Clerk only where auth is needed. On public pages the Clerk dev instance
+// redirected Googlebot through its handshake, which answers with
+// `X-Robots-Tag: noindex, nofollow` and got the whole site de-indexed.
 export const config = {
-  matcher: [
-    "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
-
-    "/(api|trpc)(.*)",
-  ],
+  matcher: ["/data-startup/:path*", "/data-partner/:path*", "/(api|trpc)(.*)"],
 };
